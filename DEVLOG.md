@@ -1,0 +1,1 @@
+mangui ci bind devlog bi pour expliquer ci tubaab dans kelk minite dina noppi inshallah yeggali beneen diagrame bi

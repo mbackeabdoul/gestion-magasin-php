@@ -1,0 +1,23 @@
+@startuml usecase
+left to right direction
+actor "Charge de Stock" as Stock
+
+rectangle "Charge de Stock" {
+usecase " Se connecter" as SC
+usecase "Se deconnecter" as SD
+usecase "Voir alertes de rupture de stock" as VARS
+usecase "enregistrer un produit" as EP
+usecase "Enregistrer un fournisseur" as EF
+usecase "valider la reception de stock" as VRS
+usecase "voir solde fournisseurs" as CSF
+}
+
+Stock->SC
+Stock->SD
+Stock-> VARS
+Stock-> EP
+Stock-> EF
+Stock-> VRS
+Stock-> CSF
+
+@enduml

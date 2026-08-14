@@ -1,0 +1,26 @@
+@startuml usecase
+
+left to right direction
+
+actor "Charge de Vente" as Vente
+rectangle "Charge de vente"{
+  usecase "Se connecter" as SC
+  usecase "Se deconnecter" as SD
+  usecase "Selectionner un client" as SCL
+usecase "Selectionner articles" as SA
+usecase "Valider une vente" as VV
+usecase "Choisir mode de paiement" as CMP
+usecase "Voir registre des dettes" as VRD
+usecase "enregistrer une remboursement" as ER
+usecase "Voir historique du client" as VHC
+}
+Vente->SC
+Vente->SD
+Vente->SCL
+Vente->SA
+Vente->VV
+Vente->CMP
+Vente->VRD
+Vente->ER
+Vente->VHC
+@enduml

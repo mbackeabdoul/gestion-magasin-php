@@ -1,0 +1,30 @@
+@startuml usecase
+
+left to right direction
+actor "Inventaire" as inventaire
+
+rectangle "Inventaire"{
+usecase "Se connecter" as SC
+usecase "Se deconnecter" as SD
+usecase "Voir le catalogue produits" as CCP
+usecase "Rechercher" as R
+usecase "filtrer produits" as FP
+usecase "Enregistrer un produit" as EP
+usecase "Voir repertoire clients" as CRC
+usecase "Enregistrer un client" as EC
+usecase "Voir repertoire fournisseurs" as CRF
+usecase "Enregistrer un fournisseur" as EF
+}
+
+inventaire-> SC
+inventaire-> SD
+inventaire-> CCP
+inventaire-> FP
+inventaire-> R
+inventaire-> EP
+inventaire-> CRC
+inventaire-> EC
+inventaire-> CRF
+inventaire-> EF
+
+@enduml

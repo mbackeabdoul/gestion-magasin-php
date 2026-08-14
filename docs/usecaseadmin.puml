@@ -1,0 +1,34 @@
+@startuml usecase
+left to right direction
+
+actor "Admin" as admin
+
+rectangle "Gestion  Magasin" {
+usecase "Se connecter" as SC
+usecase "Se deconnecter" as SD
+  usecase "Enregistrer un client" as EC
+   usecase "Enregistrer un produit" as EP
+  usecase "Enregistrer un fournisseur" as EF
+usecase "voir historique d'un client" as CI
+usecase "voir le tableau de bord" as CTB
+usecase "voir tous les ventes" as VV
+usecase "voir tous les dettes" as VD
+usecase "voir les approvisionnements" as VA
+usecase "selectionner article " as SA
+usecase "voir alert stockage" as VAS
+}
+
+admin->SC
+admin->SD
+admin->EC
+admin->EP
+admin->EF
+admin->CI
+admin->CTB
+admin->VV
+admin->VD
+admin->VA
+admin->SA
+admin->VAS
+
+@enduml
