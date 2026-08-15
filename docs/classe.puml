@@ -1,0 +1,106 @@
+@startuml classes
+
+enum Role {
+  ADMIN
+  VENTE
+  STOCK
+  INVENTAIRE
+}
+
+class Utilisateur {
+  id
+  nom
+  email
+  motDePasse
+  role
+}
+
+class Produit {
+  id
+  nom
+  prixUnitaire
+  quantiteStock
+}
+
+class Client {
+  id
+  nom
+  prenom
+  telephone
+  email
+  limiteCredit
+}
+
+class Fournisseur {
+  id
+  nom
+  telephone
+  adresse
+  email
+}
+
+class Commande {
+  id
+  clientId <<FK>>
+  dateCreation
+  montantTotal
+  modeReglement
+  montantVerse
+}
+
+class LigneCommande {
+  id
+  commandeId <<FK>>
+  produitId <<FK>>
+  quantite
+  prixUnitaire
+}
+
+class Dette {
+  id
+  clientId <<FK>>
+  commandeId <<FK>>
+  montantInitial
+  montantPaye
+  dateCreation
+  statut
+}
+
+class Paiement {
+  id
+  detteId <<FK>>
+  montantVerse
+  modePaiement
+  dateVersement
+}
+
+class Approvisionnement {
+  id
+  fournisseurId <<FK>>
+  dateReception
+  statut
+}
+
+class LigneApprovisionnement {
+  id
+  approvisionnementId <<FK>>
+  produitId <<FK>>
+  quantiteLivree
+  coutAchatUnitaire
+}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+Utilisateur "0..*" -- "1" role
+
+Client "1" -- "0..*" 
+Commande "1" *-- "1..*"
+LigneCommande "0..*" -- "1"
+
+Commande "1" -- "0..1"
+Client "1" -- "0..*"
+Dette "1" *-- "0..*" 
+
+Fournisseur "1" -- "0..*" Approvisionnement 
+Approvisionnement "1" *-- "1..*"
+LigneApprovisionnement "0..*" -- "1" 
+
+@enduml
