@@ -51,3 +51,28 @@ Concepts appris :
 geun na leer sama bopp tuuti la différence entre un diagramme de classe, objets et relations, et un schema de base de données avec les clés étrangères.
 Une LigneCommande peut pas exister sans une Commande.
 Enum moo geun(ci context biniou nekk depuis, leeruma nak ndax cest valable partout) classe a part sudee on a un nombre fixe de valeurs yugn xam a l'avance.
+
+
+Etape 1.2, Schema SQL PostgreSQL et SQLite -----------------------------------
+
+
+Heure de realisation : apres le diagramme de classe
+
+Demarche :
+J'ai transformé chaque classe du diagramme en table SQL, avec les clés étrangères et des contraintes CHECK pour bloquer les valeurs invalides comme prix bu negatif ou un role qui nexiste pas. J'ai fait aussi 2 fichiers, schema.sql pour PostgreSQL et schema_sqlite.sql pour SQLite, meme structure mais syntaxe adaptée a chaque moteur. J'ai testé les deux en creant une vraie base et en executant les tables dedans.
+
+jai toucher encore le fichier schema ndax au debut javais pas mis de CREATE INDEX, je les ai ajoutés apres sur les tables que je vais le plus manipuler, comme commande et dette, parce que ça facilite les recherches et les filtres plus tard. et aussi en comparant mes contraintes CHECK avec la vue HTML, j'ai vu que 2 valeurs correspondaient pas, javais mis Liquides pour le mode de reglement mais ma vue envoie Especes, et javais mis PAS SOLDEE pour le statut d'une dette mais ma vue affiche NON SOLDEE. 
+
+Difficultes rencontrees :
+
+Pour SQLite jai aussi eu un souci pour lexecuter au debut, jetais pas dans le bon dossier du projet.
+
+Resolutions :
+Jai corrigé les 2 valeurs dans les 2 fichiers, Liquides devient Especes et PAS SOLDEE devient NON SOLDEE, pour que ça correspondrai ak la vue.
+
+Pour SQLite jai installé sqlite3 avec apt install, puis executé le fichier depuis la racine du projet, et verifié avec la commande .tables jai vu que les 9 tables etaient bien crées.
+
+Concepts appris :
+En comparant mes 2 fichiers jai vu que schema.sql et schema_sqlite.sql ils font presque la meme chose, cest juste la syntaxe qui change dun moteur a lautre, comme SERIAL en PostgreSQL ki devient INTEGER PRIMARY KEY AUTOINCREMENT en SQLite.
+jai penser aussi sur le pourquoi niou am 2 bases differentes, PostgreSQL et SQLite, dapres les recherche cest pour prevoir le cas ou une des deux marche pas, si PostgreSQL est pas installé ou pas démarré sur une machine, le code va basculer automatiquement vers SQLite pour que l'application continue de fonctionner quand meme, cest ce que je vais coder dans Database.php.
+ 

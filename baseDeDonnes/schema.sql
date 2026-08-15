@@ -64,11 +64,11 @@ CREATE TABLE dette (
     montant_initial  NUMERIC(12,2) NOT NULL,
     montant_paye NUMERIC(12,2) NOT NULL DEFAULT 0,
     date_creation  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    statut VARCHAR(20) NOT NULL DEFAULT 'PAS SOLDEE',
+    statut VARCHAR(20) NOT NULL DEFAULT 'NON SOLDEE',
     CONSTRAINT uq_dette_commande  UNIQUE (commande_id),
     CONSTRAINT check_dette_initial CHECK (montant_initial >= 0),
     CONSTRAINT check_dette_paye CHECK (montant_paye >= 0),
-    CONSTRAINT check_dette_statut CHECK (statut IN ('SOLDEE', 'PAS SOLDEE'))
+    CONSTRAINT check_dette_statut CHECK (statut IN ('SOLDEE', 'NON SOLDEE'))
 );
 
 CREATE TABLE paiement (
@@ -78,7 +78,7 @@ CREATE TABLE paiement (
     mode_paiement  VARCHAR(20) NOT NULL,
     date_versement TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT check_paiement_montant CHECK (montant_verse > 0),
-    CONSTRAINT check_paiement_mode CHECK (mode_paiement IN ('Wave', 'Orange Money', 'Liquides', 'Virement'))
+    CONSTRAINT check_paiement_mode CHECK (mode_paiement IN ('Wave', 'Orange Money', 'Especes', 'Virement'))
 );
 
 CREATE TABLE approvisionnement (
@@ -92,9 +92,13 @@ CREATE TABLE approvisionnement (
 CREATE TABLE ligne_approvisionnement (
     id SERIAL PRIMARY KEY,
     approvisionnement_id   INTEGER NOT NULL REFERENCES approvisionnement(id) ON DELETE CASCADE,
-    produit_id  INTEGER NOT NULL REFERENCES produit(id)          ON DELETE RESTRICT,
+    produit_id  INTEGER NOT NULL REFERENCES produit(id) ON DELETE RESTRICT,
     quantite_livree INTEGER NOT NULL,
     cout_achat_unitaire NUMERIC(12,2) NOT NULL,
     CONSTRAINT check_ligne_appro_qte  CHECK (quantite_livree >= 0),
     CONSTRAINT check_ligne_appro_cout CHECK (cout_achat_unitaire >= 0)
 );
+CREATE INDEX idx_commande_client ON commande(client_id);
+CREATE INDEX idx_dette_client ON dette(client_id);
+CREATE INDEX idx_ligne_commande_cmd ON ligne_commande(commande_id);
+CREATE INDEX idx_appro_fournisseur  ON approvisionnement(fournisseur_id);
