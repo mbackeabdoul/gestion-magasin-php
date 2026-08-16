@@ -27,8 +27,8 @@ CREATE TABLE fournisseur (
 );
 
 CREATE TABLE produit (
-    id  SERIAL PRIMARY KEY,
-    nom  VARCHAR(150) NOT NULL,
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(150) NOT NULL,
     prix_unitaire NUMERIC(12,2) NOT NULL,
     quantite_stock INTEGER NOT NULL DEFAULT 0,
     CONSTRAINT check_produit_prix  CHECK (prix_unitaire >= 0),
@@ -37,18 +37,18 @@ CREATE TABLE produit (
 
 CREATE TABLE commande (
     id  SERIAL PRIMARY KEY,
-    client_id       INTEGER NOT NULL REFERENCES client(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES client(id) ON DELETE RESTRICT,
     date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     montant_total  NUMERIC(12,2) NOT NULL DEFAULT 0,
     mode_reglement VARCHAR(20) NOT NULL,
     montant_verse NUMERIC(12,2) NOT NULL DEFAULT 0,
     CONSTRAINT check_commande_total CHECK (montant_total >= 0),
     CONSTRAINT check_commande_verse CHECK (montant_verse >= 0),
-    CONSTRAINT check_commande_mode CHECK (mode_reglement IN ('Wave', 'Orange Money', 'Liquides'))
+    CONSTRAINT check_commande_mode CHECK (mode_reglement IN ('Wave', 'Orange Money', 'Especes'))
 );
 
 CREATE TABLE ligne_commande (
-    id  SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     commande_id INTEGER NOT NULL REFERENCES commande(id) ON DELETE CASCADE,
     produit_id INTEGER NOT NULL REFERENCES produit(id)  ON DELETE RESTRICT,
     quantite INTEGER NOT NULL,

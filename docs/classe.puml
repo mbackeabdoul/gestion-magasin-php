@@ -18,7 +18,7 @@ class Utilisateur {
 class Produit {
   id
   nom
-  prixUnitaire
+   prixUnitaire
   quantiteStock
 }
 
@@ -41,7 +41,6 @@ class Fournisseur {
 
 class Commande {
   id
-  clientId <<FK>>
   dateCreation
   montantTotal
   modeReglement
@@ -50,16 +49,14 @@ class Commande {
 
 class LigneCommande {
   id
-  commandeId <<FK>>
-  produitId <<FK>>
+
   quantite
   prixUnitaire
 }
 
 class Dette {
   id
-  clientId <<FK>>
-  commandeId <<FK>>
+ 
   montantInitial
   montantPaye
   dateCreation
@@ -68,7 +65,6 @@ class Dette {
 
 class Paiement {
   id
-  detteId <<FK>>
   montantVerse
   modePaiement
   dateVersement
@@ -76,15 +72,14 @@ class Paiement {
 
 class Approvisionnement {
   id
-  fournisseurId <<FK>>
+
   dateReception
   statut
 }
 
 class LigneApprovisionnement {
   id
-  approvisionnementId <<FK>>
-  produitId <<FK>>
+ 
   quantiteLivree
   coutAchatUnitaire
 }
