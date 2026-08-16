@@ -13,7 +13,6 @@
 //     CONSTRAINT check_dette_statut CHECK (statut IN ('SOLDEE', 'NON SOLDEE'))
 // );
 
-
 class Dette{
     private ?int $id;
     private int $clientId;
