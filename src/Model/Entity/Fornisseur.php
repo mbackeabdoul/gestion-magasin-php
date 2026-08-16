@@ -14,8 +14,7 @@ class Fournisseur
     private ?string $adresse;
     private ?string $email;
 
-    public function __construct(string $nom, string $telephone, ?string $adresse = null, ?string $email = null, ?int $id = null)
-    {
+    public function __construct(string $nom, string $telephone, ?string $adresse = null, ?string $email = null, ?int $id = null){
         $this->id = $id;
         $this->nom = $nom;
         $this->telephone = $telephone;

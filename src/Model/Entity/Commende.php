@@ -19,15 +19,17 @@ class Commande
     private float $montantTotal;
     private string $modeReglement;
     private float $montantVerse;
-
-    public function __construct(int $clientId, string $modeReglement, float $montantTotal = 0, float $montantVerse = 0, ?string $dateCreation = null, ?int $id = null)
+    public function __construct(int $clientId, float $montantTotal = 0, float $montantVerse = 0, ?string $dateCreation = null, ?int $id = null)
     {
         $this->id = $id;
         $this->clientId = $clientId;
-        // $this->setModeReglement($modeReglement);
         $this->montantTotal = $montantTotal;
         $this->montantVerse = $montantVerse;
-        $this->dateCreation = $dateCreation ?? date('Y-m-d H:i:s');
+        if ($dateCreation === null) {
+            $this->dateCreation = date('Y-m-d H:i:s');
+        } else {
+            $this->dateCreation = $dateCreation;
+        }
     }
 
     public function getId(): ?int
@@ -56,14 +58,6 @@ class Commande
     public function getMontantVerse(): float{
         return $this->montantVerse;
     }
-
-    // public function setModeReglement(string $modeReglement):{
-    //     $modesValides = ['Wave', 'Orange Money', 'Especes'];
-    //     if (!($modeReglement, $modesValides)) {
-    //         throw new Exception("Mode de reglement nest pas valide");
-    //     }
-    //     $this->modeReglement = $modeReglement;
-    // }
 
     public function estSoldee(): bool {
         return $this->montantVerse >= $this->montantTotal;
