@@ -93,7 +93,7 @@ Pas fini, il me reste LigneCommande, Dette, Paiement, Approvisionnement et Ligne
 Phase 2, Entites POO, Step 2.1, suite ---------
 
 Ce qui a ete fait :
-J'ai termine toutes les entites, Produit, Client, Fournisseur, Commande, LigneCommande, Dette, Paiement, Approvisionnement, LigneApprovisionnement et Utilisateur, chacune avec ses attributs en private, et ses getters.
+J'ai termine toutes les entites, Produit, Client, Fournisseur, Commande, LigneCommande, Dette, Paiement, Approvisionnement, LigneApprovisionnement et Utilisateur.
 
 Difficultes rencontrees:
 J'ai du mal avec l'emplacement des fonctions, des fois je savais pas si une verification dois aller dans le constructeur ou dans un setter a part ou a kel moment on fait l'une au lieu de l'autres maanaam le quand. J'avais mis les modes valides (comme les modes de paiement) dans un setter separe au debut, mais apres je me suis dit k c'est peutetre mieux de le mettre direct dans le constructeur, nga xamni dinala woor k objet bi du cree wu ci etat bu validul cdes le depar.
@@ -106,6 +106,8 @@ Resolutions :
 Jai remis les verifications dans le constructeur pour les classes comme Paiement, pour que l'objet soit toujours valide. Jai aussi corrige les getters qui avaient un type de retour pas nullable.
 
 Concepts appris :
+L'encapsulation, mettre les attributs en private ca empeche de les lire ou les modifier directement depuis a l'exterieur, on doit passer par les getters (et les setters). C'est ce que jai fait a sur tous les entites.
+
 La difference entre un getter simple et une methode metier, un getter renvoie une info, une methode metier applique une regle.
 
 Jai compris aussi que la diagramme de classe c'est nepas fige, des fois en codant on se rend compte que il faut le retoucher, par exemple ajuster un attribut ou remarquer qu'un type nes pas le bon, le code te force a etre plus precise que la diagramme.
