@@ -3,7 +3,7 @@ require_once __DIR__ .'/../../Core/Database.php';
 require_once __DIR__ .'/../Entity/Produit.php';
 
 class ProduitRepository{
-    public PDO $connexion;
+    private PDO $connexion;
     public function __construct(){
         $db = Database::getInstance();
         $this->connexion = $db->getConnexion();
@@ -27,7 +27,7 @@ class ProduitRepository{
     }
 
     public function recupererProduitParId(int $id):?Produit{
-        $statement = $this->connexion->prepare("SELECT * FROM produit WHERE id = ");
+        $statement = $this->connexion->prepare("SELECT * FROM produit WHERE id = ?");
         $statement->execute([$id]);
         $donnees = $statement->fetch();
         if($donnees === false) {
