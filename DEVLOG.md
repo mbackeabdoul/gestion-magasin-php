@@ -111,3 +111,20 @@ L'encapsulation, mettre les attributs en private ca empeche de les lire ou les m
 La difference entre un getter simple et une methode metier, un getter renvoie une info, une methode metier applique une regle.
 
 Jai compris aussi que la diagramme de classe c'est nepas fige, des fois en codant on se rend compte que il faut le retoucher, par exemple ajuster un attribut ou remarquer qu'un type nes pas le bon, le code te force a etre plus precise que la diagramme.
+
+Phase 2, Repositories et SQL Securise, Step 2.2 -----------
+
+Ce qui est fait :
+J'ai cree ProduitRepository, ClientRepository et FournisseurRepository, chacun avec une connexion recuperee depuis Database::getInstance(), et des requetes preparees. Pour chaque Repository j'ai fais les methodes que je crois necesaire pour le moment je ferais les autres plus tard sumako soxlaa.
+
+Difficultes rencontrees :
+maanam dadbord "Repository" rek ma pris du temps a comprendre lzn la beug wax excatement comme dhabitude jai du mal ak les consignes au debut, ca me prend du temps wayei apres dafay leer.
+
+J'ai fait ProduitRepository en premier, et ca ma pris le plus de temps a cause de ces incomprehensions yima wax sankh mais apres les autres (Client, Fournisseur) setaient plus faciles, presque dangay personnaliser rek vu ke je refaisais le meme structure partout.
+
+J'ai demander aussi pourquoi on ecrit VALUES (?, ?, ?) sans les vrai valeurs dans la requete, pour bien comprendre le principe avant de l'utiliser.
+
+Concepts appris :
+Jai compris que Repository cest notre pont entre la base de donnees et les entites, cest la classe ki soccupe de transformer une ligne SQL en objet.
+Un Repository soccupe seulement de la base de donnees, il transforme une ligne SQL manaam tableau asociatif en objet,et inversement.
+Les requetes preparees protege contre linjection SQL en separant la structure de la requete des vraies valeurs.

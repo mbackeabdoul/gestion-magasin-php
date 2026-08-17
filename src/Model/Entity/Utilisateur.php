@@ -34,11 +34,11 @@ class Utilisateur{
         return $this->email;
     }
 
-    public function getMotDePasse(): string{
+    public function getMotDePasse():string{
         return $this->motDePasse;
     }
 
-    public function getRole(){
+    public function getRole():string{
         return $this->role;
     }
 
