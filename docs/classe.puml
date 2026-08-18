@@ -84,8 +84,7 @@ class LigneApprovisionnement {
   coutAchatUnitaire
 }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
-Utilisateur "0..*" -- "1" role
-
+Utilisateur "0..*" -- "1" Role
 Client "1" -- "0..*" 
 Commande "1" *-- "1..*"
 LigneCommande "0..*" -- "1"

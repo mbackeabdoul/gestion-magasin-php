@@ -128,3 +128,9 @@ Concepts appris :
 Jai compris que Repository cest notre pont entre la base de donnees et les entites, cest la classe ki soccupe de transformer une ligne SQL en objet.
 Un Repository soccupe seulement de la base de donnees, il transforme une ligne SQL manaam tableau asociatif en objet,et inversement.
 Les requetes preparees protege contre linjection SQL en separant la structure de la requete des vraies valeurs.
+
+
+Hotfix, remplacer les cles etrangeres en objets ---------------
+
+on a apris tay que en POO les cles etrangeres doivent etre representer par objets dans les entites. Jai cree une branche hotfix pour correction.
+Jai repris chaque entite une par une et jai remplace les attributs qui pointe vers une autre classe par des objets.

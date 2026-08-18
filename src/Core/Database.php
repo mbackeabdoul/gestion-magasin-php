@@ -9,7 +9,6 @@ class Database{
             "pgsql:host=localhost;port=5432;dbname=gestion_magasin_db",
             "gerant_magasin_user",
             "passer123",
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
             );
              $this->baseDeDonner = "postgresql";
             } 
@@ -18,7 +17,6 @@ class Database{
                 $this->connexion = new PDO(
                   "sqlite:". $cheminSqlLite,null,
                 null,
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
              );
                 $this->connexion->exec("PRAGMA foreign_keys = ON");
                 $this->baseDeDonner = "sqlite";
