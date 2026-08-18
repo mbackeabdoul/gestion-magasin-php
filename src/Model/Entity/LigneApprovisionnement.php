@@ -11,14 +11,14 @@
 
 class LigneApprovisionnement{
     private ?int $id;
-    private int $approvisionnementId;
-      private int $produitId;
+    private Approvisionnement $approvisionnement;
+    private Produit $produit;
     private int $quantiteLivree;
      private float $coutAchatUnitaire;
-    public function __construct(int $approvisionnementId,int $produitId,int $quantiteLivree,float $coutAchatUnitaire, ?int $id = null) {
+    public function __construct(Approvisionnement $approvisionnement, Produit $produit,int $quantiteLivree,float $coutAchatUnitaire, ?int $id = null) {
         $this->id = $id;
-        $this->approvisionnementId = $approvisionnementId;
-        $this->produitId = $produitId;
+        $this->approvisionnement= $approvisionnement;
+        $this->produit = $produit;
         $this->quantiteLivree = $quantiteLivree;
         $this->coutAchatUnitaire = $coutAchatUnitaire;
     }
@@ -26,11 +26,11 @@ class LigneApprovisionnement{
     public function getId(): ?int{
         return $this->id;
     }
-      public function getApprovisionnementId(): int{
-        return $this->approvisionnementId;
+      public function getApprovisionnementId(): Approvisionnement{
+        return $this->approvisionnement;
     }
- public function getProduitId(): int{
-        return $this->produitId;
+ public function getProduitId(): Produit{
+        return $this->produit;
     }
 
     public function getQuantiteLivree(): int{

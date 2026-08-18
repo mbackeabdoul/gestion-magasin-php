@@ -32,14 +32,4 @@ public function produitEnRupture(): bool{
         return $this->quantiteStock <= 0;
     }
 
-    public function decrementerStock(int $quantite): void{
-        if ($quantite > $this->quantiteStock) {
-            throw new Exception("le stock insuffisant pour ce produit");
-        }
-        $this->quantiteStock = $this->quantiteStock - $quantite;
-    }
-
-    public function incrementerStock(int $quantite): void{
-        $this->quantiteStock = $this->quantiteStock + $quantite;
-    }
 }

@@ -11,18 +11,16 @@
 //     CONSTRAINT check_commande_mode CHECK (mode_reglement IN ('Wave', 'Orange Money', 'Especes'))
 // );
 
-class Commande
-{
+class Commande{
     private ?int $id;
-    private int $clientId;
+    private Client $client;
     private string $dateCreation;
     private float $montantTotal;
     private string $modeReglement;
     private float $montantVerse;
-    public function __construct(int $clientId, float $montantTotal = 0, float $montantVerse = 0, ?string $dateCreation = null, ?int $id = null)
-    {
+    public function __construct(Client $client, float $montantTotal = 0, float $montantVerse = 0, ?string $dateCreation = null, ?int $id = null) {
         $this->id = $id;
-        $this->clientId = $clientId;
+        $this->client= $client;
         $this->montantTotal = $montantTotal;
         $this->montantVerse = $montantVerse;
         if ($dateCreation === null) {
@@ -32,18 +30,15 @@ class Commande
         }
     }
 
-    public function getId(): ?int
-    {
+    public function getId(): ?int {
         return $this->id;
     }
 
-    public function getClientId(): int
-    {
-        return $this->clientId;
+    public function getClientId():Client{
+        return $this->client;
     }
 
-    public function getDateCreation(): string
-    {
+    public function getDateCreation(): string{
         return $this->dateCreation;
     }
 
@@ -58,7 +53,6 @@ class Commande
     public function getMontantVerse(): float{
         return $this->montantVerse;
     }
-
     public function estSoldee(): bool {
         return $this->montantVerse >= $this->montantTotal;
     }

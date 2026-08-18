@@ -11,27 +11,27 @@
 class LigneCommande
 {
     private ?int $id;
-    private int $commandeId;
-    private int $produitId;
+     private Commande $commande;
+    private Produit $produit;
     private int $quantite;
     private float $prixUnitaire;
-    public function __construct(int $commandeId, int $produitId, int $quantite, float $prixUnitaire, ?int $id = null){
+    public function __construct(Commande $commande, Produit $produit, int $quantite, float $prixUnitaire, ?int $id = null){
         $this->id = $id;
-        $this->commandeId = $commandeId;
-        $this->produitId = $produitId;
+        $this->commande = $commande;
+        $this->produit = $produit;
         $this->quantite = $quantite;
         $this->prixUnitaire = $prixUnitaire;
     }
 
-    public function getId(): ?int{
+    public function getId():?int{
         return $this->id;
     }
-        public function getCommandeId(): int{
-        return $this->commandeId;
+        public function getCommandeId():Commande{
+        return $this->commande;
     }
 
-    public function getProduitId():int{
-        return $this->produitId;
+    public function getProduitId():Produit{
+        return $this->produit;
     }
     public function getQuantite(): int{
         return $this->quantite;

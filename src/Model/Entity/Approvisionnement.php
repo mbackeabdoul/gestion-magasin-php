@@ -9,12 +9,12 @@
 class Approvisionnement
 {
     private ?int $id;
-    private int $fournisseurId;
+    private Fournisseur $fournisseur;
     private string $dateReception;
      private string $statut;
-    public function __construct(int $fournisseurId, ?string $dateReception = null, ?string $statut = null, ?int $id = null){
+    public function __construct(Fournisseur $fournisseur, ?string $dateReception = null, ?string $statut = null, ?int $id = null){
         $this->id = $id;
-        $this->fournisseurId = $fournisseurId;
+        $this->fournisseur = $fournisseur;
         if ($dateReception === null) {
             $this->dateReception = date('');
         } else {
@@ -31,8 +31,8 @@ class Approvisionnement
         return $this->id;
     }
 
- public function getFournisseurId():int{
-        return $this->fournisseurId;
+ public function getFournisseurId():Fournisseur{
+        return $this->fournisseur;
     }
     public function getDateReception(): string{
         return $this->dateReception;

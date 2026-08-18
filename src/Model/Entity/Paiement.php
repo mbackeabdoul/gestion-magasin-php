@@ -10,11 +10,11 @@
 // );
 class Paiement{
     private ?int $id;
-    private int $detteId;
+    private Dette $dette;
     private float $montantVerse;
     private string $modePaiement;
     private string $dateVersement;
-    public function __construct(int $detteId, float $montantVerse,string $modePaiement,?string $dateVersement = null, ?int $id = null){
+    public function __construct(Dette $dette, float $montantVerse,string $modePaiement,?string $dateVersement = null, ?int $id = null){
         if ($montantVerse <= 0) {
             throw new Exception("Le montant verse ca doit etr positif");
         }
@@ -23,7 +23,7 @@ class Paiement{
             throw new Exception("Mode de payment pas valide");
         }
         $this->id = $id;
-        $this->detteId = $detteId;
+        $this->dette = $dette;
         $this->montantVerse = $montantVerse;
         $this->modePaiement = $modePaiement;
         if ($dateVersement == null){
@@ -35,8 +35,8 @@ class Paiement{
     public function getId(): ?int{
         return $this->id;
     }
-    public function getDetteId():int{
-        return $this->detteId;
+    public function getDetteId():Dette{
+        return $this->dette;
     }
     public function getMontantVerse(): float{
         return $this->montantVerse;
